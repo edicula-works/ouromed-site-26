@@ -81,8 +81,7 @@ dados estruturados `LocalBusiness`/`MedicalBusiness`, 404 real (`not-found.tsx`)
 - **Construir**: skill `/awwwards` (`.agents/skills/awwwards`) — Next.js por padrão. Referências e tokens
   dos moldes em `docs/brief/MOLDES.md`.
 - **Avaliar**: skill `/jury` (`.agents/skills/jury`) a cada rodada. O crítico precisa **ver** screenshots:
-  o glm-5.3 não recebe imagem; use um crítico fresco com a glm-5.3-flash ou o gpt-6.2-sol:
-  `pi -p --no-session --no-mcp --no-skills --no-extensions --provider zai-coding-cn --model glm-5.3-flash --thinking medium --tools read "$(cat brief-do-critico.txt)"`.
+  use um crítico fresco (sessão nova, só leitura) num modelo que recebe imagem, com o `brief-do-critico.txt`.
   Nunca dê ao crítico código, intenção ou `calibration.md`.
 - **Metas**: 0 FAIL no `audit.mjs`; axe 0 *serious*; LCP mobile < 2,5 s; CLS < 0,1; 60 fps de scroll;
   alvos de toque ≥ 44 px; `prefers-reduced-motion` completo; sem animar `margin`/`width`; listeners de
@@ -95,7 +94,7 @@ dados estruturados `LocalBusiness`/`MedicalBusiness`, 404 real (`not-found.tsx`)
 
 ## 6. Fluxo de trabalho
 
-Vale a skill `github` da oficina: branch `feat/edc-<id>-<assunto>` a partir de `origin/dev`; PR **em
+Vale o fluxo `github` da Edícula (`edicula/skills/github`): branch `feat/edc-<id>-<assunto>` a partir de `origin/dev`; PR **em
 rascunho** para a `dev`; `Fixes EDC-<id>` só se conclui a issue; `gh pr ready` só com verificação local
 verde; merge e promoção `dev` → `main` são de uma pessoa. Nunca push em `main`/`dev`, nunca `--force`.
 
