@@ -28,7 +28,7 @@ resposta ou dado de paciente. No lugar, frase verdadeira e genérica, ou nada.
   origem CC0) ficou na 404 e a Serra do Curral (foto de origem CC BY 2.0, crédito no rodapé) no
   rodapé. As curvas de nível da serra, geradas de dados de relevo (`scripts/curvas.py`), ficam só
   atrás dos três fatos da Ouromed. Origem e licenças: `docs/brief/desenhos/CREDITOS.md`.
-- **Depoimentos**: três espaços reservados, um por vez, até o cliente enviar os atuais.
+- **Depoimentos**: fora da home até o cliente enviar os atuais; o carrossel (`src/components/Quotes.tsx`) e os espaços reservados seguem no código, sem uso.
 - **Sem WhatsApp, sem eventos com ano, sem logos de clientes** (decisão de 24/11, rodada 6), até o
   cliente confirmar o que pode aparecer.
 - **Conferido, não é pendência**: CNPJ `11.263.858/0001-65` e razão social (enviados pela pessoa em
@@ -44,10 +44,10 @@ resposta ou dado de paciente. No lugar, frase verdadeira e genérica, ou nada.
 | Telefones da Central 24 h | (31) 3786-1506 no botão "Ligar"; (31) 4103-5452 e (31) 3786-7112 ao lado — os três fixos do site de 2011 | barra fixa do celular, cabeçalho, botões, rodapé, contato | Confirmar os três e qual é o principal. O cadastro público mostra outro número, (31) 2128-2020 (consulta de 24/11): perguntar |
 | E-mails por setor | `agendamento@`, `luciano@` (eventos e locação) e `diretoria@ouromedbh.com.br` | contato, botões dos serviços, formulário | Confirmar que continuam válidos e quem responde a cada um |
 | Marca | Marca tipográfica provisória em SVG ("Ouro" em ouro + "med" em azul-marinho, círculo com a cruz). O favicon, o cartão de compartilhamento (`og.png`) e o ícone da Apple seguem essa marca e a paleta atuais, gerados por `bun scripts/marca.tsx` | cabeçalho, menu, intro da marca, favicon, preview de link | O logo vetorial original; quando chegar, rodar `scripts/marca.tsx` de novo |
-| Depoimentos | Três espaços reservados ("Espaço para o depoimento de um cliente atual." · "depoimento a confirmar") num carrossel azul-noite | home | Depoimentos atuais com nome e cargo; os de 2011–2014 não puderam ser confirmados |
+| Depoimentos | Fora da home desde a revisão final (o carrossel segue no código, sem uso) | home | Depoimentos atuais com nome e cargo; os de 2011–2014 não puderam ser confirmados |
 | Frota | Texto genérico: veículos 4×4 e furgões pequenos e grandes, de diversas marcas, com o equipamento da UTI; "A composição atual da frota é confirmada na contratação." | `/sobre`, `/para-voce#ambulancia` | Modelos e quantidades em operação |
 | Formulário de orçamento | Sem backend: compõe o e-mail conforme a pessoa digita e abre o aplicativo de correio; a confirmação oferece "Copiar mensagem". Nada fica guardado | `/contato` | Confirmar os destinos, o prazo de resposta e se um formulário por e-mail serve |
-| "Avaliar no Google" | Link para a busca da Ouromed no Google Maps | rodapé | A ficha (3,6 em 25 avaliações, sem dono) reivindicada e o link direto de avaliação |
+| "Ouromed no Google" | Link para a busca da Ouromed no Google Maps | rodapé | A ficha (3,6 em 25 avaliações, sem dono) reivindicada e o link direto de avaliação |
 | Escritório | Endereço com link para o mapa; nenhum horário | `/contato`, rodapé | Se recebe clientes e em que horário |
 
 ## 3. Ausente (não renderiza até o cliente enviar)
@@ -116,8 +116,6 @@ prompts do Google Flow (`docs/brief/PROMPTS-FLOW.md`) seguem como plano B.
   do carregamento da página; o tradutor só carrega ao clicar. O botão fica no canto de baixo à
   direita, acima da barra do celular, com a cor própria do widget (não dá para trocar).
 - **Fontes**: Archivo e Martian Mono, do Google Fonts, baixadas no build pelo `next/font`.
-- **Campos sem uso em `site.ts`**: `since`, `lede`, `trust`, `address.embed`, `about.read` e
-  `contact.read` não são renderizados por nenhuma página; limpar quando for conveniente.
 
 ## 6. Como conferir
 

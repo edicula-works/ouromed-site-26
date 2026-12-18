@@ -53,7 +53,7 @@ export function Footer() {
               </li>
               <li>
                 <a href={site.googleReview} target="_blank" rel="noopener noreferrer">
-                  Avaliar no Google
+                  Ouromed no Google
                 </a>
               </li>
             </ul>

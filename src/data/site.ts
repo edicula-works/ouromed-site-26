@@ -103,9 +103,6 @@ export const site = {
     state: 'MG',
     zip: 'CEP 30710-070',
     maps: 'https://www.google.com/maps/search/?api=1&query=Ouromed+Servi%C3%83o+M%C3%B3vel+de+Sa%C3%BAde+Rua+Senador+L%C3%BAcio+Bittencourt+53+Belo+Horizonte',
-    // Incorporado do Google Maps (sem chave): busca pelo endereço.
-    embed:
-      'https://www.google.com/maps?q=Rua+Senador+L%C3%BAcio+Bittencourt+53,+Belo+Horizonte&output=embed',
   },
   // Ficha no Google: 3,6 em 25 avaliações, não reivindicada. Link de avaliação depende do place id.
   googleReview:
@@ -115,11 +112,6 @@ export const site = {
     tel: 'tel:192',
   },
   ads: { id: 'AW-955189289' },
-  trust: ['Central 24 h com triagem médica', 'Motoristas com COVE', 'Em atividade desde 2009'],
-  // O que a hero diz em 3 s: o que é, para quem, onde. O telefone está no botão.
-  lede: 'Ambulância UTI móvel, médico em casa e remoção de pacientes. Para famílias, hospitais, home cares e eventos, em Belo Horizonte e todo o Brasil.',
-  // Único fato de história publicado: o evento mais antigo do portfólio.
-  since: 'Cobrimos eventos desde 2010',
 };
 
 /** Fotos e vídeos do site. Os arquivos são os que scripts/fotos.mjs gerou em public/midia/ a partir de
@@ -210,7 +202,7 @@ export const media: Record<
   },
   'cartao-remocao': {
     label: 'Foto: paciente sentado na maca',
-    alt: 'Técnica de enfermagem ajusta o cinto de uma pessoa sentada na maca, vista de costas dentro da ambulância.',
+    alt: 'Técnica de enfermagem, vista de costas, ajusta o cinto de uma pessoa sentada na maca dentro da ambulância.',
     origem: 'ia',
   },
   'cartao-empresas': {
@@ -235,7 +227,7 @@ export const services: Service[] = [
     slug: 'ambulancia',
     nav: 'Ambulância e UTI móvel',
     title: 'Ambulância e UTI móvel',
-    lede: 'Suporte básico e UTI móvel com equipe médica própria.',
+    lede: 'Suporte básico e UTI móvel com equipe própria.',
     media: 'uti',
     publico: 'voce',
     icon: 'ambulance',
@@ -366,7 +358,7 @@ export const services: Service[] = [
     intro:
       'Para operações em que a ambulância faz parte do planejamento de segurança: mineração, siderurgia, construção civil e shoppings.',
     paragraphs: [
-      'Viaturas dentro das especificações da ABNT e da norma norte-americana para veículos de emergência (Star of Life), com os dispositivos de segurança exigidos pelos setores de mineração, siderúrgico, industrial, petroquímico e hospitalar.',
+      'Viaturas dentro das especificações da ABNT e da norma norte-americana para veículos de emergência (Star of Life), com os dispositivos de segurança exigidos pelos setores hospitalar, de mineração, siderúrgico, industrial, petroquímico e desportivo.',
     ],
     list: {
       heading: 'Viaturas e opcionais',
@@ -450,7 +442,7 @@ export const audiencePages: Record<
       },
       {
         q: 'Fazem remoção para outro estado?',
-        a: 'Sim, em todo o território nacional mediante agendamento.',
+        a: 'Sim, em todo o território nacional, mediante agendamento.',
       },
       {
         q: 'Levam paciente cadeirante ou com obesidade?',
@@ -482,11 +474,11 @@ export const audiencePages: Record<
       },
       {
         q: 'Fazem eventos fora de Belo Horizonte?',
-        a: 'Sim, em todo o Brasil mediante agendamento.',
+        a: 'Sim, em todo o Brasil, mediante agendamento.',
       },
       {
         q: 'Montam ambulatório no local do evento?',
-        a: 'Sim, com macas, desfibriladores, cadeiras de rodas e medicamentos de pronto socorro.',
+        a: 'Sim, com macas, desfibriladores, cadeiras de rodas e medicamentos de pronto-socorro.',
       },
       {
         q: 'A ambulância locada vem equipada?',
@@ -510,7 +502,7 @@ export const presentation = {
   facts: [
     { value: '24 h', label: 'Central com triagem médica, todos os dias' },
     { value: 'Brasil', label: 'Remoções em todo o território nacional, mediante agendamento' },
-    { value: '2009', label: 'Em atividade desde outubro de 2009, com CNPJ ativo' },
+    { value: '2009', label: 'Em atividade desde outubro de 2009' },
   ],
 };
 
@@ -536,7 +528,6 @@ export const ambulanceTypes = {
  *  não repetir na home a foto de um serviço. */
 type WhenItem = {
   title: string;
-  tag: string;
   text: string;
   href: string;
   cta: string;
@@ -554,7 +545,6 @@ export const honesty = {
   items: [
     {
       title: 'Emergência',
-      tag: 'agora',
       text: 'A Ouromed atende emergência 24 h quando há viatura e equipe disponíveis. A Central confirma na própria ligação.',
       href: `tel:${site.phones.tel}`,
       cta: `Ligar ${site.phones.display}`,
@@ -562,7 +552,6 @@ export const honesty = {
     },
     {
       title: 'Remoção e transferência',
-      tag: 'agendado',
       text: 'Alta hospitalar, exames, transferência entre hospitais ou entre estados, com UTI móvel ou suporte básico.',
       href: '/para-voce#remocao',
       cta: 'Solicitar remoção',
@@ -570,14 +559,13 @@ export const honesty = {
     },
     {
       title: 'Empresas e eventos',
-      tag: 'contrato',
       text: 'Área protegida, ambulatório em obra, cobertura de eventos e locação de ambulâncias, com orçamento por escrito.',
       href: '/contato',
       cta: 'Pedir orçamento',
       media: 'cartao-empresas',
     },
   ] satisfies WhenItem[],
-  note: 'Risco de vida e a Central sem viatura livre na hora? Ligue 192 (SAMU).',
+  note: 'Risco de vida e sem viatura livre na hora? Ligue 192 (SAMU).',
 };
 
 // Cada item é uma regra publicada pela própria Ouromed em 2011 (checável no texto do site atual).
@@ -614,13 +602,12 @@ export const homeFaq: Faq[] = [
 ];
 
 export const about = {
-  seoTitle: 'Sobre a Ouromed: padrão ouro em saúde móvel',
+  seoTitle: 'Sobre: padrão ouro em saúde móvel',
   description:
-    'A Ouromed atende Belo Horizonte desde 2009. Conheça a equipe, a frota, o PQO e a conduta que a Central 24 h segue.',
+    'A Ouromed atende Belo Horizonte desde 2009. Conheça a equipe, a frota, o PQO e a conduta que a Ouromed segue em cada atendimento.',
   h1: 'Saúde móvel em Belo Horizonte desde 2009',
   intro:
-    'Ouro de Minas, padrão ouro. A Ouromed nasceu da analogia entre o ouro das Minas Gerais e o gold standard dos serviços de saúde, e está em atividade desde outubro de 2009.',
-  read: 'Belo Horizonte · eventos desde 2010',
+    'Ouro de Minas, padrão ouro. O nome da Ouromed vem da analogia entre o ouro das Minas Gerais e o gold standard dos serviços de saúde. A empresa está em atividade desde outubro de 2009.',
   what: {
     heading: 'O que a Ouromed é',
     paragraphs: [
@@ -630,7 +617,7 @@ export const about = {
   team: {
     heading: 'Equipe',
     items: [
-      'Socorristas treinados. Motoristas com treinamento de socorrista e a capacitação COVE (Condutor de Veículo de Emergência), exigida pelo CONTRAN.',
+      'Socorristas treinados, incluindo os motoristas.',
       'Médicos e enfermagem com anos de urgência e emergência.',
       'Equipes de geriatria e gerontologia, pediatria e neonatologia, com profissionais especializados no atendimento ao idoso, a crianças e a recém-nascidos.',
     ],
@@ -649,7 +636,7 @@ export const about = {
     lede: 'Segurança, modernidade e conforto. As regras que a Ouromed publica para cada atendimento.',
     items: [
       'Todo motorista tem a capacitação COVE, Condutor de Veículo de Emergência exigida pelo CONTRAN, além de treinamento de socorrista.',
-      'Remoções de pacientes adulto, pediátrico, neonatal e psiquiátrico 24 horas por dia, com equipes treinadas.',
+      'Remoções de pacientes adulto, pediátrico, neonatal e psiquiátrico, 24 horas por dia, com equipes treinadas.',
       'Equipamentos com calibração e aferição periódicas, para ganho de tempo e pontualidade.',
       'Viaturas dentro das especificações da ABNT e da norma federal norte-americana para veículos de emergência (Star of Life).',
       'Dispositivos de segurança exigidos por empresas dos setores hospitalar, de mineração, siderúrgico, industrial, petroquímico e desportivo.',
@@ -659,13 +646,12 @@ export const about = {
 };
 
 export const contact = {
-  seoTitle: 'Contato Ouromed: Central 24 h em Belo Horizonte',
+  seoTitle: 'Contato: Central 24 h em Belo Horizonte',
   description:
     'Fale com a Ouromed: Central 24 h (31) 3786-1506, e-mails por setor e endereço na Rua Senador Lúcio Bittencourt, 53, Carlos Prates, Belo Horizonte.',
   h1: 'Estamos a uma ligação de distância',
   intro:
-    'Para urgência, ligue. Para orçamento e eventos, o formulário ou o e-mail do setor. Para conhecer, venha até o escritório na Carlos Prates.',
-  read: 'Carlos Prates, Belo Horizonte',
+    'Para urgência, ligue. Para orçamento e eventos, o formulário ou o e-mail do setor. O escritório fica na Carlos Prates, em Belo Horizonte.',
   channels: {
     heading: 'Por onde falar',
     rows: [
@@ -680,7 +666,7 @@ export const contact = {
         href: 'mailto:agendamento@ouromedbh.com.br',
       },
       {
-        label: 'Locação de veículos e eventos',
+        label: 'Locação de ambulâncias e eventos',
         value: 'luciano@ouromedbh.com.br',
         href: 'mailto:luciano@ouromedbh.com.br',
       },
