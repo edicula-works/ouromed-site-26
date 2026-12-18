@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Quotes } from '@/components/Quotes';
 import {
   AmbulanceTypes,
   Faq,
@@ -44,7 +43,6 @@ export default function Home() {
       />
       <AmbulanceTypes />
       <WhenToCall />
-      <Quotes />
       <Faq />
       <JsonLd data={faqJsonLd(homeFaq)} />
     </div>

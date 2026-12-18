@@ -103,7 +103,7 @@ export function Hero() {
         </h1>
         <p className="hero__lede">
           Ambulância UTI, médico em casa e remoção de pacientes. Central 24 h em Belo Horizonte,
-          atendimento em todo o Brasil.
+          atendimento em todo o Brasil, mediante agendamento.
         </p>
         <div className="hero__cta">
           <CallButtons onDark />
