@@ -99,7 +99,7 @@ Vale a skill `github` do `edicula`: branch `feat/edc-<id>-<assunto>` a partir de
 rascunho** para a `dev`; `Fixes EDC-<id>` só se conclui a issue; `gh pr ready` só com verificação local
 verde; merge e promoção `dev` → `main` são de uma pessoa. Nunca push em `main`/`dev`, nunca `--force`.
 
-Mantenha a issue no Linear com um comentário de andamento por marco (mostre o texto à pessoa antes de
+Mantenha a issue no GitHub com um comentário de andamento por marco (mostre o texto à pessoa antes de
 publicar). `PROGRESSO.md` na worktree (fora do git) diz de onde retomar.
 
 Para delegar ao agente do Grok Build: plano no corpo de um PR em rascunho e `@cursor` comentado nele, como em `edicula/ferramentas/grok/LEIAME.md` ("Como delegar"). Issues do GitHub não são usadas para isso.

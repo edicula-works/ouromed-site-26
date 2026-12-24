@@ -88,7 +88,7 @@ export function Footer() {
           <p className="footer__credits">
             Desenho da serra a partir de foto de Eduardo Elias Camponez,{' '}
             <a href="https://creativecommons.org/licenses/by/2.0/deed.pt-br">CC BY 2.0</a> · Site
-            por <a href="https://edicula.works">Edícula Works</a>
+            por <a href="https://ediculaworks.com">ediculaworks</a>
           </p>
         </div>
       </div>
