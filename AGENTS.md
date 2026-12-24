@@ -36,6 +36,7 @@ bun dev              # desenvolvimento
 bun run lint         # Biome — o mesmo que a CI roda
 bun run typecheck    # tsc --noEmit
 bun run build        # build de produção
+bun run verificar    # tudo o que se confere antes do push
 ```
 
 A CI (`.github/workflows/ci.yml`) roda `lint`, `typecheck` e `build` nas pull requests para `main` (a org tem
@@ -81,8 +82,7 @@ dados estruturados `LocalBusiness`/`MedicalBusiness`, 404 real (`not-found.tsx`)
 - **Construir**: skill `/awwwards` (`.agents/skills/awwwards`) — Next.js por padrão. Referências e tokens
   dos moldes em `docs/brief/MOLDES.md`.
 - **Avaliar**: skill `/jury` (`.agents/skills/jury`) a cada rodada. O crítico precisa **ver** screenshots:
-  o glm-5.3 não recebe imagem; use um crítico fresco com a glm-5.3-flash ou o gpt-6.2-sol:
-  `pi -p --no-session --no-mcp --no-skills --no-extensions --provider zai-coding-cn --model glm-5.3-flash --thinking medium --tools read "$(cat brief-do-critico.txt)"`.
+  use um crítico de contexto limpo, com um modelo que receba imagem.
   Nunca dê ao crítico código, intenção ou `calibration.md`.
 - **Metas**: 0 FAIL no `audit.mjs`; axe 0 *serious*; LCP mobile < 2,5 s; CLS < 0,1; 60 fps de scroll;
   alvos de toque ≥ 44 px; `prefers-reduced-motion` completo; sem animar `margin`/`width`; listeners de
@@ -93,13 +93,27 @@ dados estruturados `LocalBusiness`/`MedicalBusiness`, 404 real (`not-found.tsx`)
   contraste ≥ 4,5:1 (o laranja/vermelho de marca em texto pequeno precisa checar).
 - Ferramentas do Awwwards em `.pi/mcp.json` (`analyze_page_structure`, `verify_build`, `export_design_tokens`…).
 
-## 6. Fluxo de trabalho
+## 6. Fluxo
 
-Vale a skill `github` do `edicula`: branch `feat/edc-<id>-<assunto>` a partir de `origin/dev`; PR **em
-rascunho** para a `dev`; `Fixes EDC-<id>` só se conclui a issue; `gh pr ready` só com verificação local
-verde; merge e promoção `dev` → `main` são de uma pessoa. Nunca push em `main`/`dev`, nunca `--force`.
+- Branch própria a partir de `origin/dev` (`<tipo>/<N>-<assunto>`) e PR em rascunho para a `dev`, com `Fixes edicula-works/edicula#N`
+  (ou `Contributes to`, se a entrega for parcial) e a prova: SHA, comandos, resultado e o que não foi verificado.
+- Marcar o PR como pronto, merge, promoção `dev` → `main` e publicação são de uma pessoa. Nunca push em `main` ou `dev`, nunca `--force`.
+- Passo a passo: skill `github` do `edicula`.
 
-Mantenha a issue no GitHub com um comentário de andamento por marco (mostre o texto à pessoa antes de
-publicar). `PROGRESSO.md` na worktree (fora do git) diz de onde retomar.
+## 7. Verificação
 
-Para delegar ao agente do Grok Build: plano no corpo de um PR em rascunho e `@cursor` comentado nele, como em `edicula/ferramentas/grok/LEIAME.md` ("Como delegar"). Issues do GitHub não são usadas para isso.
+- Antes do push: `bun run verificar` (Biome, tipos e build). O repositório não tem suíte de testes.
+- Mudou tela: `bun run qa:audit` e as metas da seção 5.
+
+## 8. Dados e limites
+
+- Dado de paciente, nunca (seção 1). Em teste, captura, log, issue e PR, só dado sintético ou já público no site.
+- Segredo nunca entra no git.
+- Publicar e mexer em domínio são de uma pessoa.
+
+## 9. Issues
+
+- Tarefa é issue no [`edicula-works/edicula`](https://github.com/edicula-works/edicula/issues). O Linear e o Hub foram aposentados: não crie nem
+  comente nada lá.
+- Como criar e editar: skill `issues` do `edicula`. Comentar em issue ou PR, só com o "sim" de uma pessoa.
+- O merge para a `dev` não fecha a issue sozinho: quem faz o merge fecha.

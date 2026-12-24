@@ -14,3 +14,11 @@ ediculaworks.
   avaliações e concorrência no Google, imagens (logos de clientes e fotos de eventos).
 
 Stack: Next.js (App Router) · TypeScript · Tailwind CSS · Biome · Bun · Vercel.
+
+## Rodar e verificar
+
+```bash
+bun install
+bun dev             # desenvolvimento
+bun run verificar   # Biome, tipos e build: rode antes do push
+```

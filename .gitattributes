@@ -1,0 +1,10 @@
+# Texto sempre com fim de linha LF, também no Windows: o Biome e os scripts de shell dependem disso.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.webp binary
+*.avif binary
+*.woff2 binary
+*.pptx binary
+*.tflite binary
