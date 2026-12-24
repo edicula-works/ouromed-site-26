@@ -99,7 +99,7 @@ geriatria, ambulatórios em obras, locação 4×4 para mineração, atendimento 
 4. WhatsApp oficial (o (31) 7818-7838 é celular?) e quem atende cada canal.
 5. Lista de clientes que podem aparecer (muitos dos 31 são de 2011–2014); depoimentos atuais.
 6. Cidades/tempo de resposta por região; política de eventos fora de BH; convênios/seguros atendidos.
-7. Reivindicar o perfil no Google (ação do cliente; a Edícula pode orientar).
+7. Reivindicar o perfil no Google (ação do cliente; a ediculaworks pode orientar).
 
 ## 7. Implicações para o site novo
 

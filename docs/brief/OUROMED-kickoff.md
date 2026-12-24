@@ -53,11 +53,10 @@ Júri: `/jury` com crítico glm-5.3-flash (visão) a cada rodada.
 
 ## 5. Decisões que eu preciso de você
 
-1. **Onde nasce o projeto**: repo novo `edicula-works/ouromed`? Time no Linear (não existe time da Ouromed —
-   novo time, ou dentro do EDC)? Domínio fica `ouromedbh.com.br`?
+1. **Onde nasce o projeto**: repo novo `edicula-works/ouromed`? Domínio fica `ouromedbh.com.br`?
 2. **Marca**: logo (vetor?), cores, fonte — existe manual? Fotos reais da frota/equipe ou precisamos produzir?
 3. **Conteúdo**: lista exata de serviços e cidades atendidas; telefone/WhatsApp; 24 h?; convênios/seguros
    aceitos; credenciais e licenças que podem aparecer (equipe, viaturas, ANVISA/licença sanitária…).
-4. **Quem edita depois**: só a Edícula (Astro serve) ou o cliente (WordPress)?
+4. **Quem edita depois**: só a ediculaworks (Astro serve) ou o cliente (WordPress)?
 5. **Como começar**: (a) eu abrio a pasta do projeto aqui e rodo `/awwwards` com o brief, iterando com `/jury`;
-   (b) fluxo formal — issue no Linear + `oficina lancar padrao --linear <ID>`.
+   (b) fluxo formal — issue no GitHub do repositório.

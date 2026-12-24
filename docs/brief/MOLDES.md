@@ -1,11 +1,11 @@
-# Moldes aprofundados — butter.video (Edícula) e olympic.no (Ouromed)
+# Moldes aprofundados — butter.video (ediculaworks) e olympic.no (Ouromed)
 
 Capturado em 2026-11-24 com `analyze_scroll_map`, `record_site_motion`, `export_design_tokens`,
 `capture_component`, `analyze_hover_census`, `get_site_elements`. Brutos em `raw/pipeline.json`,
 `raw/retry.json`, `raw/motion/<site>/` (webm + Motion Evidence Sheet). Ressalva do método: headless sem
 interação real; triggers GSAP criados após o load não aparecem no censo.
 
-## butter.video → molde para a Edícula (SOTD, júri 7,50 — Usabilidade 7,56, Conteúdo 7,69)
+## butter.video → molde para a ediculaworks (SOTD, júri 7,50 — Usabilidade 7,56, Conteúdo 7,69)
 
 **Stack**: Next.js + react-three-fiber + GSAP (ScrollTrigger, SplitType/SplitText, Flip, Observer, Inertia,
 CustomEase) + Lenis; 3,8 MB de JS (o maior da lista); bundle inclui o `WebGPURenderer` do three.
@@ -28,18 +28,18 @@ hover → retorno. 6 keyframes, 5 máscaras de diff em `raw/motion/butter.video/
 **Elementos no Awwwards (vídeos)**: Footer, Timeline, Home, Navigation —
 `raw/pipeline.json` → `get_site_elements butter`.
 
-### O que a Edícula pode pegar daqui
+### O que a ediculaworks pode pegar daqui
 1. **Reveal de texto só com CSS**: spans + keyframes + delay escalonado. Barato, sem biblioteca, funciona
-   com `prefers-reduced-motion`. (A Edícula já tem 57 keyframes — falta o stagger e a intenção.)
-2. **Paleta = neutros + 1 acento**, uma família tipográfica com display própria (a Edícula já tem a
-   fonte "edicula"), **um peso só**. Hoje a Edícula usa 11,5–15 px; butter usa 16/18 px de base.
-3. **Vídeo como material dos cases** (VideoTexture/planos WebGL) — os reels da Edícula viram a cena.
+   com `prefers-reduced-motion`. (A ediculaworks já tem 57 keyframes — falta o stagger e a intenção.)
+2. **Paleta = neutros + 1 acento**, uma família tipográfica com display própria (a ediculaworks já tem a
+   fonte "edicula"), **um peso só**. Hoje a ediculaworks usa 11,5–15 px; butter usa 16/18 px de base.
+3. **Vídeo como material dos cases** (VideoTexture/planos WebGL) — os reels da ediculaworks viram a cena.
 4. **Transições por máscara** (`mask-image`/`clip-path`) entre seções/projetos.
 5. Easing linear para o que é *scrub*; curvas próprias só para o que *entra*.
 
 ### O que não copiar
 3,8 MB de JS é produto com login; site de estúdio deve ficar em <300 KB JS. Zero `:hover` em CSS só funciona
-porque há um motor WebGL atrás — para a Edícula, hover em CSS + `transition` é mais honesto.
+porque há um motor WebGL atrás — para a ediculaworks, hover em CSS + `transition` é mais honesto.
 
 ---
 
@@ -76,5 +76,5 @@ Expand on scroll, **Magnetic CTA**, Dynamic slider. Página de 8.711 px ≈ 9,7 
 3D de navio por 3D de ambulância se não houver asset de qualidade — foto boa ganha de 3D ruim.
 
 **Stack sugerida para a Ouromed**: o que o olympic prova é que a stack não ganha prêmio — WordPress com
-CSS-first chegou a HM. Para a Edícula manter: **Astro** (estático, rápido, SEO local) + Lenis + GSAP
+CSS-first chegou a HM. Para a ediculaworks manter: **Astro** (estático, rápido, SEO local) + Lenis + GSAP
 ScrollTrigger só onde há scrub + CSS keyframes para o resto. Sem three.js na Ouromed.

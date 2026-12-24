@@ -9,6 +9,7 @@
     "lint": "biome check",
     "format": "biome format --write",
     "typecheck": "next typegen && tsc --noEmit",
+    "verificar": "bun run lint && bun run typecheck && bun run build",
     "qa:audit": "node .agents/skills/jury/scripts/audit.mjs",
     "qa:shoot": "node .agents/skills/jury/scripts/shoot.mjs"
   },
